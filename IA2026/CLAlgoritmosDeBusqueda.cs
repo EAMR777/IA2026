@@ -89,11 +89,18 @@ namespace IA2026
             CLEstado Actual = new CLEstado();
             //Algoritmo
             Abiertos.Add(Inicial);
-            Actual = Abiertos[Abiertos.Count - 1];
-            while (!Actual.EsFinal() && Abiertos.Count > 0)
+            // Usar un bucle que compruebe primero si hay elementos en Abiertos antes de indexar
+            while (Abiertos.Count > 0)
             {
+                Actual = Abiertos[Abiertos.Count - 1];
+
+                // Si el estado actual es final, salimos
+                if (Actual.EsFinal())
+                    break;
+
                 Cerrados.Add(Actual);
                 Abiertos.RemoveAt(Abiertos.Count - 1);
+
                 if (Actual.nivel <= Limite)
                 {
                     Hijos = Actual.GenerarHijos();
@@ -101,8 +108,6 @@ namespace IA2026
                     foreach (CLEstado a in Hijos)
                         Abiertos.Add(a);
                 }
-                
-                Actual = Abiertos[Abiertos.Count - 1];
             }
             if (Actual.EsFinal())
             {

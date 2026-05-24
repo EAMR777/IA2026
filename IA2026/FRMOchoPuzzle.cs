@@ -639,5 +639,49 @@ namespace IA2026
         {
 
         }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            // Búsqueda en profundidad iterativa
+            int limite = 0;
+            if (!int.TryParse(cajaNumero.Text, out limite) || limite < 1)
+            {
+                MessageBox.Show("Introduzca un límite válido (entero >= 1)");
+                return;
+            }
+
+            CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
+                                            Convert.ToInt32(LBL01.Text),
+                                            Convert.ToInt32(LBL02.Text),
+                                            Convert.ToInt32(LBL10.Text),
+                                            Convert.ToInt32(LBL11.Text),
+                                            Convert.ToInt32(LBL12.Text),
+                                            Convert.ToInt32(LBL20.Text),
+                                            Convert.ToInt32(LBL21.Text),
+                                            Convert.ToInt32(LBL22.Text)
+                                            );
+
+            // Iterar profundidades desde 1 hasta limite
+            for (int prof = 1; prof <= limite; prof++)
+            {
+                Resultado = CLAlgoritmosDeBusqueda.ProfundidadLimitada(Inicial, prof);
+
+                if (Resultado != null && Resultado.Count > 0)
+                {
+                    tamañoResultado = Resultado.Count - 2;
+                    tamañoResultado2 = Resultado.Count;
+                    MessageBox.Show("Solucion Encontrada en el nivel " + (tamañoResultado + 1) + " (prof=" + prof + ")");
+                    timer1.Enabled = true;
+                    return;
+                }
+            }
+
+            MessageBox.Show("Solucion No Encontrada hasta profundidad " + limite);
+        }
+
+        private void domainUpDown1_SelectedItemChanged_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }
