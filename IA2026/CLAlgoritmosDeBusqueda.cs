@@ -5,8 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace IA2026
-    //hola mm mm hh
-
 {
     public static class CLAlgoritmosDeBusqueda
     {
@@ -43,6 +41,41 @@ namespace IA2026
             return Solucion;                            
         }
 
+        public static List<CLEstado> ProfundidadLimitada(CLEstado Inicial, int Limite)
+        {
+            //Definición de variables
+            List<CLEstado> Solucion = new List<CLEstado>();
+            List<CLEstado> Abiertos = new List<CLEstado>();
+            List<CLEstado> Cerrados = new List<CLEstado>();
+            List<CLEstado> Hijos = new List<CLEstado>();
+            CLEstado Actual = new CLEstado();
+            //Algoritmo
+            Abiertos.Add(Inicial);
+            Actual = Abiertos[Abiertos.Count-1];
+            while (!Actual.EsFinal() && Abiertos.Count > 0)
+            {
+                Cerrados.Add(Actual);
+                Abiertos.RemoveAt(Abiertos.Count - 1);
+                if (Actual.nivel <= Limite)
+                {
+                    Hijos = Actual.GenerarHijos();
+                    Hijos = TratarRepetidosProfundidad(Hijos, Abiertos, Cerrados);
+                    foreach (CLEstado a in Hijos)
+                        Abiertos.Add(a);
+                }
+                Actual = Abiertos[Abiertos.Count - 1];
+            }
+            if (Actual.EsFinal())
+            {
+                Solucion.Add(Actual);
+                while (Actual.padre != null)
+                {
+                    Solucion.Add(Actual.padre);
+                    Actual = Actual.padre;
+                }
+            }
+            return Solucion;
+        }
         private static List<CLEstado> TratarRepetidos(List<CLEstado> hijos, List<CLEstado> abiertos, List<CLEstado> cerrados)
         {
             List<CLEstado> HijosDepurado = new List<CLEstado>();
@@ -78,48 +111,7 @@ namespace IA2026
 
             return HijosDepurado;
         }
-        public static List<CLEstado> ProfundidadLimitada(CLEstado Inicial, int Limite)
-        {
-            //Definición de variablesss
-            //d
-            List<CLEstado> Solucion = new List<CLEstado>();
-            List<CLEstado> Abiertos = new List<CLEstado>();
-            List<CLEstado> Cerrados = new List<CLEstado>();
-            List<CLEstado> Hijos = new List<CLEstado>();
-            CLEstado Actual = new CLEstado();
-            //Algoritmo
-            Abiertos.Add(Inicial);
-            // Usar un bucle que compruebe primero si hay elementos en Abiertos antes de indexar
-            while (Abiertos.Count > 0)
-            {
-                Actual = Abiertos[Abiertos.Count - 1];
 
-                // Si el estado actual es final, salimos
-                if (Actual.EsFinal())
-                    break;
-
-                Cerrados.Add(Actual);
-                Abiertos.RemoveAt(Abiertos.Count - 1);
-
-                if (Actual.nivel <= Limite)
-                {
-                    Hijos = Actual.GenerarHijos();
-                    Hijos = TratarRepetidosProfundidad(Hijos, Abiertos, Cerrados);
-                    foreach (CLEstado a in Hijos)
-                        Abiertos.Add(a);
-                }
-            }
-            if (Actual.EsFinal())
-            {
-                Solucion.Add(Actual);
-                while (Actual.padre != null)
-                {
-                    Solucion.Add(Actual.padre);
-                    Actual = Actual.padre;
-                }
-            }
-            return Solucion;
-        }
         private static List<CLEstado> TratarRepetidosProfundidad(List<CLEstado> hijos, List<CLEstado> abiertos, List<CLEstado> cerrados)
         {
             List<CLEstado> HijosDepurado = new List<CLEstado>();
@@ -143,7 +135,7 @@ namespace IA2026
                 {
                     if (hijo.EsIgual(c))
                     {
-                        if (hijo.nivel >= c.nivel)
+                        if (hijo.nivel>=c.nivel)
                             encontrado = true; break;
                     }
                 }

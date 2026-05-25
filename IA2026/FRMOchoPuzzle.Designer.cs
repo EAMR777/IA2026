@@ -44,12 +44,13 @@
             this.BTNGenerarHijos = new System.Windows.Forms.Button();
             this.BTNEsFinal = new System.Windows.Forms.Button();
             this.BTNAnchuraPrioritaria = new System.Windows.Forms.Button();
-            this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.timer2 = new System.Windows.Forms.Timer(this.components);
-            this.profundidadLimitada = new System.Windows.Forms.Button();
-            this.cajaNumero = new System.Windows.Forms.DomainUpDown();
-            this.ProfIterativa = new System.Windows.Forms.Button();
-            this.domainUpDown1 = new System.Windows.Forms.DomainUpDown();
+            this.TMRRelojAnchuraPrioritaria = new System.Windows.Forms.Timer(this.components);
+            this.NUDLimite = new System.Windows.Forms.NumericUpDown();
+            this.BTNProfundidadLimitada = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
+            ((System.ComponentModel.ISupportInitialize)(this.NUDLimite)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
             this.SuspendLayout();
             // 
             // LBL00
@@ -173,9 +174,8 @@
             // 
             this.BTNDesordenar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTNDesordenar.Location = new System.Drawing.Point(420, 12);
-            this.BTNDesordenar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BTNDesordenar.Name = "BTNDesordenar";
-            this.BTNDesordenar.Size = new System.Drawing.Size(291, 50);
+            this.BTNDesordenar.Size = new System.Drawing.Size(291, 51);
             this.BTNDesordenar.TabIndex = 9;
             this.BTNDesordenar.Text = "Desordenar";
             this.BTNDesordenar.UseVisualStyleBackColor = true;
@@ -200,9 +200,8 @@
             // 
             this.BTNGenerarHijos.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTNGenerarHijos.Location = new System.Drawing.Point(420, 148);
-            this.BTNGenerarHijos.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BTNGenerarHijos.Name = "BTNGenerarHijos";
-            this.BTNGenerarHijos.Size = new System.Drawing.Size(291, 50);
+            this.BTNGenerarHijos.Size = new System.Drawing.Size(291, 51);
             this.BTNGenerarHijos.TabIndex = 11;
             this.BTNGenerarHijos.Text = "Generar Hijos";
             this.BTNGenerarHijos.UseVisualStyleBackColor = true;
@@ -211,10 +210,9 @@
             // BTNEsFinal
             // 
             this.BTNEsFinal.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTNEsFinal.Location = new System.Drawing.Point(420, 206);
-            this.BTNEsFinal.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.BTNEsFinal.Location = new System.Drawing.Point(420, 205);
             this.BTNEsFinal.Name = "BTNEsFinal";
-            this.BTNEsFinal.Size = new System.Drawing.Size(291, 50);
+            this.BTNEsFinal.Size = new System.Drawing.Size(291, 51);
             this.BTNEsFinal.TabIndex = 12;
             this.BTNEsFinal.Text = "Es Final";
             this.BTNEsFinal.UseVisualStyleBackColor = true;
@@ -224,120 +222,76 @@
             // 
             this.BTNAnchuraPrioritaria.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTNAnchuraPrioritaria.Location = new System.Drawing.Point(420, 262);
-            this.BTNAnchuraPrioritaria.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BTNAnchuraPrioritaria.Name = "BTNAnchuraPrioritaria";
-            this.BTNAnchuraPrioritaria.Size = new System.Drawing.Size(291, 50);
+            this.BTNAnchuraPrioritaria.Size = new System.Drawing.Size(291, 51);
             this.BTNAnchuraPrioritaria.TabIndex = 13;
             this.BTNAnchuraPrioritaria.Text = "Anchura Prioritaria";
             this.BTNAnchuraPrioritaria.UseVisualStyleBackColor = true;
             this.BTNAnchuraPrioritaria.Click += new System.EventHandler(this.BTNAnchuraPrioritaria_Click);
             // 
-            // timer1
+            // TMRRelojAnchuraPrioritaria
             // 
-            this.timer1.Interval = 1000;
-            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
+            this.TMRRelojAnchuraPrioritaria.Interval = 500;
+            this.TMRRelojAnchuraPrioritaria.Tick += new System.EventHandler(this.TMRRelojAnchuraPrioritaria_Tick);
             // 
-            // timer2
+            // NUDLimite
             // 
-            this.timer2.Interval = 1000;
-            this.timer2.Tick += new System.EventHandler(this.timer2_Tick);
+            this.NUDLimite.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.NUDLimite.Location = new System.Drawing.Point(644, 325);
+            this.NUDLimite.Name = "NUDLimite";
+            this.NUDLimite.Size = new System.Drawing.Size(67, 26);
+            this.NUDLimite.TabIndex = 14;
+            this.NUDLimite.Value = new decimal(new int[] {
+            15,
+            0,
+            0,
+            0});
             // 
-            // profundidadLimitada
+            // BTNProfundidadLimitada
             // 
-            this.profundidadLimitada.Location = new System.Drawing.Point(421, 319);
-            this.profundidadLimitada.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.profundidadLimitada.Name = "profundidadLimitada";
-            this.profundidadLimitada.Size = new System.Drawing.Size(219, 44);
-            this.profundidadLimitada.TabIndex = 14;
-            this.profundidadLimitada.Text = "Profundida Limitada";
-            this.profundidadLimitada.UseVisualStyleBackColor = true;
-            this.profundidadLimitada.Click += new System.EventHandler(this.button1_Click);
+            this.BTNProfundidadLimitada.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BTNProfundidadLimitada.Location = new System.Drawing.Point(420, 319);
+            this.BTNProfundidadLimitada.Name = "BTNProfundidadLimitada";
+            this.BTNProfundidadLimitada.Size = new System.Drawing.Size(198, 37);
+            this.BTNProfundidadLimitada.TabIndex = 15;
+            this.BTNProfundidadLimitada.Text = "Profundidad Limitada";
+            this.BTNProfundidadLimitada.UseVisualStyleBackColor = true;
+            this.BTNProfundidadLimitada.Click += new System.EventHandler(this.BTNProfundidadLimitada_Click);
             // 
-            // cajaNumero
+            // button1
             // 
-            this.cajaNumero.Items.Add("18");
-            this.cajaNumero.Items.Add("17");
-            this.cajaNumero.Items.Add("16");
-            this.cajaNumero.Items.Add("15");
-            this.cajaNumero.Items.Add("14");
-            this.cajaNumero.Items.Add("13");
-            this.cajaNumero.Items.Add("12");
-            this.cajaNumero.Items.Add("11");
-            this.cajaNumero.Items.Add("10");
-            this.cajaNumero.Items.Add("9");
-            this.cajaNumero.Items.Add("8");
-            this.cajaNumero.Items.Add("7");
-            this.cajaNumero.Items.Add("6");
-            this.cajaNumero.Items.Add("5");
-            this.cajaNumero.Items.Add("4");
-            this.cajaNumero.Items.Add("3");
-            this.cajaNumero.Items.Add("2");
-            this.cajaNumero.Items.Add("1");
-            this.cajaNumero.Items.Add("0");
-            this.cajaNumero.Location = new System.Drawing.Point(655, 331);
-            this.cajaNumero.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.cajaNumero.Name = "cajaNumero";
-            this.cajaNumero.ReadOnly = true;
-            this.cajaNumero.Size = new System.Drawing.Size(57, 22);
-            this.cajaNumero.TabIndex = 15;
-            this.cajaNumero.Text = "0";
-            this.cajaNumero.UseWaitCursor = true;
-            this.cajaNumero.Wrap = true;
-            this.cajaNumero.SelectedItemChanged += new System.EventHandler(this.cajaNumero_SelectedItemChanged);
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.Location = new System.Drawing.Point(420, 365);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(198, 35);
+            this.button1.TabIndex = 16;
+            this.button1.Text = "Profundidad Iterativa";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
-            // ProfIterativa
+            // numericUpDown1
             // 
-            this.ProfIterativa.AccessibleName = "ProfIterativa";
-            this.ProfIterativa.Location = new System.Drawing.Point(421, 371);
-            this.ProfIterativa.Margin = new System.Windows.Forms.Padding(4);
-            this.ProfIterativa.Name = "ProfIterativa";
-            this.ProfIterativa.Size = new System.Drawing.Size(219, 44);
-            this.ProfIterativa.TabIndex = 16;
-            this.ProfIterativa.Text = "Profundida Iterativa";
-            this.ProfIterativa.UseVisualStyleBackColor = true;
-            this.ProfIterativa.Click += new System.EventHandler(this.button1_Click_1);
-            // 
-            // domainUpDown1
-            // 
-            this.domainUpDown1.Items.Add("18");
-            this.domainUpDown1.Items.Add("17");
-            this.domainUpDown1.Items.Add("16");
-            this.domainUpDown1.Items.Add("15");
-            this.domainUpDown1.Items.Add("14");
-            this.domainUpDown1.Items.Add("13");
-            this.domainUpDown1.Items.Add("12");
-            this.domainUpDown1.Items.Add("11");
-            this.domainUpDown1.Items.Add("10");
-            this.domainUpDown1.Items.Add("9");
-            this.domainUpDown1.Items.Add("8");
-            this.domainUpDown1.Items.Add("7");
-            this.domainUpDown1.Items.Add("6");
-            this.domainUpDown1.Items.Add("5");
-            this.domainUpDown1.Items.Add("4");
-            this.domainUpDown1.Items.Add("3");
-            this.domainUpDown1.Items.Add("2");
-            this.domainUpDown1.Items.Add("1");
-            this.domainUpDown1.Items.Add("0");
-            this.domainUpDown1.Location = new System.Drawing.Point(655, 383);
-            this.domainUpDown1.Margin = new System.Windows.Forms.Padding(4);
-            this.domainUpDown1.Name = "domainUpDown1";
-            this.domainUpDown1.ReadOnly = true;
-            this.domainUpDown1.Size = new System.Drawing.Size(57, 22);
-            this.domainUpDown1.TabIndex = 17;
-            this.domainUpDown1.Text = "0";
-            this.domainUpDown1.UseWaitCursor = true;
-            this.domainUpDown1.Wrap = true;
-            this.domainUpDown1.SelectedItemChanged += new System.EventHandler(this.domainUpDown1_SelectedItemChanged_1);
+            this.numericUpDown1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numericUpDown1.Location = new System.Drawing.Point(644, 370);
+            this.numericUpDown1.Name = "numericUpDown1";
+            this.numericUpDown1.Size = new System.Drawing.Size(67, 26);
+            this.numericUpDown1.TabIndex = 17;
+            this.numericUpDown1.Value = new decimal(new int[] {
+            15,
+            0,
+            0,
+            0});
+            this.numericUpDown1.ValueChanged += new System.EventHandler(this.numericUpDown1_ValueChanged);
             // 
             // FRMOchoPuzzle
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(723, 428);
-            this.Controls.Add(this.domainUpDown1);
-            this.Controls.Add(this.ProfIterativa);
-            this.Controls.Add(this.cajaNumero);
-            this.Controls.Add(this.profundidadLimitada);
+            this.Controls.Add(this.numericUpDown1);
+            this.Controls.Add(this.button1);
+            this.Controls.Add(this.BTNProfundidadLimitada);
+            this.Controls.Add(this.NUDLimite);
             this.Controls.Add(this.BTNAnchuraPrioritaria);
             this.Controls.Add(this.BTNEsFinal);
             this.Controls.Add(this.BTNGenerarHijos);
@@ -353,10 +307,11 @@
             this.Controls.Add(this.LBL01);
             this.Controls.Add(this.LBL00);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "FRMOchoPuzzle";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "8 Puzzle";
+            ((System.ComponentModel.ISupportInitialize)(this.NUDLimite)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -378,12 +333,11 @@
         private System.Windows.Forms.Button BTNGenerarHijos;
         private System.Windows.Forms.Button BTNEsFinal;
         private System.Windows.Forms.Button BTNAnchuraPrioritaria;
-        private System.Windows.Forms.Timer timer1;
-        private System.Windows.Forms.Timer timer2;
-        private System.Windows.Forms.Button profundidadLimitada;
-        private System.Windows.Forms.DomainUpDown cajaNumero;
-        private System.Windows.Forms.Button ProfIterativa;
-        private System.Windows.Forms.DomainUpDown domainUpDown1;
+        private System.Windows.Forms.Timer TMRRelojAnchuraPrioritaria;
+        private System.Windows.Forms.NumericUpDown NUDLimite;
+        private System.Windows.Forms.Button BTNProfundidadLimitada;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.NumericUpDown numericUpDown1;
     }
 }
 

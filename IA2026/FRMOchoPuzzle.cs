@@ -1,5 +1,4 @@
-﻿using Microsoft.Win32;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,16 +10,14 @@ using System.Windows.Forms;
 
 namespace IA2026
 {
-    //h
     public partial class FRMOchoPuzzle : Form
     {
         private int contador = 0;
         private String pos0;
         private String[,] posiciones;
-        private List<CLEstado> Resultado = new List<CLEstado>();
-        private int tamañoResultado = 0;
-        private int tamañoResultado2 = 0;
-        private int aux = 0;
+        private int contadorAnchura = 0;
+        private List<CLEstado> Resultado= new List<CLEstado>();
+        bool bandera = false;
         public FRMOchoPuzzle()
         {
             InitializeComponent();
@@ -460,7 +457,7 @@ namespace IA2026
 
         private void BTNAnchuraPrioritaria_Click(object sender, EventArgs e)
         {
-              CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
+            CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
                                             Convert.ToInt32(LBL01.Text),
                                             Convert.ToInt32(LBL02.Text),
                                             Convert.ToInt32(LBL10.Text),
@@ -470,132 +467,94 @@ namespace IA2026
                                             Convert.ToInt32(LBL21.Text),
                                             Convert.ToInt32(LBL22.Text)
                                             );
+            Resultado = new List<CLEstado>();
             Resultado=CLAlgoritmosDeBusqueda.AnchuraPrioritaria(Inicial);
-           
-
-              if (Resultado.Count > 0)
-              {
-
-                tamañoResultado = Resultado.Count-2;
-                tamañoResultado2 = Resultado.Count;
-                
-
-                MessageBox.Show("Solucion Encontrada en el nivel en el  nivel "+(tamañoResultado+1));
-                timer1.Enabled = true;
-       
-
-            
-
-
-              }
-              else
-              { 
-                  MessageBox.Show("Solucion No Encontrada"); 
-
-              }
-           
+            if (Resultado.Count > 0)
+            { 
+                MessageBox.Show("Solucion Encontrada en el nivel "+(Resultado.Count-1).ToString());
+                               
+                TMRRelojAnchuraPrioritaria.Enabled = true;
+            }
+            else
+            { MessageBox.Show("Solucion No Encontrada"); }
         }
 
         private void timer1_Tick(object sender, EventArgs e)
         {
-           
-            String pos = "";
-            int valor = 0;
-            CLEstado estado = new CLEstado();
-            if (tamañoResultado >=0)
-                
-            { 
-                estado = Resultado[tamañoResultado];
-                for (int i = 0; i < 3; i++)
-                {
-                    for (int j = 0; j < 3; j++)
-                    {
-                       pos = i.ToString()+ j.ToString();
-                       valor = estado.tablero[i, j];
-                       MostrarTablero(pos, valor);
 
-                }
-                        
-                }
-                tamañoResultado--;
-            }
-            else
-            {
-                timer1.Enabled = false;
-                MessageBox.Show("Ejercicio Resuelto");
-                //timer2.Enabled = true;
-                
+        }
 
-                            
-            }
-           
+        private void TMRRelojAnchuraPrioritaria_Tick(object sender, EventArgs e)
+        {
             
-        }
-        private void timer2_Tick(object sender, EventArgs e)
-        {
-            String pos = "";
-            int valor = 0;
-            CLEstado estado = new CLEstado();
-            if (aux < tamañoResultado2)
+            if ((contadorAnchura < Resultado.Count)&&(!bandera))
             {
-                estado = Resultado[aux];
-                for (int i = 0; i < 3; i++)
+                EstadoATablero(Resultado[Resultado.Count-contadorAnchura-1]);
+                contadorAnchura++;
+            }
+            if ((contadorAnchura == Resultado.Count) && (!bandera))
+            {
+                bandera = true;
+                contadorAnchura--;
+                TMRRelojAnchuraPrioritaria.Enabled = false;
+                if (MessageBox.Show("Listo") == DialogResult.OK)
                 {
-                    for (int j = 0; j < 3; j++)
-                    {
-                        pos = i.ToString() + j.ToString();
-                        valor = estado.tablero[i, j];
-                        MostrarTablero(pos, valor);
-
-                    }
-
+                    TMRRelojAnchuraPrioritaria.Enabled = true;
                 }
-                aux++;
+                
+            }
+            if ((contadorAnchura >= 0) && (bandera))
+            {
+                EstadoATablero(Resultado[Resultado.Count - contadorAnchura - 1]);
+                contadorAnchura--;
+            }
+            if ((contadorAnchura ==-1) && (bandera))
+            {
+                TMRRelojAnchuraPrioritaria.Enabled=false;
+                MessageBox.Show("Otra vez desordenado");
+            }
+        }
+
+        private void EstadoATablero(CLEstado Estado)
+        { 
+            LBL00.Text = Estado.tablero[0, 0].ToString();
+            LBL01.Text = Estado.tablero[0, 1].ToString();
+            LBL02.Text = Estado.tablero[0, 2].ToString();
+            LBL10.Text = Estado.tablero[1, 0].ToString();
+            LBL11.Text = Estado.tablero[1, 1].ToString();
+            LBL12.Text = Estado.tablero[1, 2].ToString();
+            LBL20.Text = Estado.tablero[2, 0].ToString();
+            LBL21.Text = Estado.tablero[2, 1].ToString();
+            LBL22.Text = Estado.tablero[2, 2].ToString();
+        }
+
+        private void BTNProfundidadLimitada_Click(object sender, EventArgs e)
+        {
+            CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
+                                            Convert.ToInt32(LBL01.Text),
+                                            Convert.ToInt32(LBL02.Text),
+                                            Convert.ToInt32(LBL10.Text),
+                                            Convert.ToInt32(LBL11.Text),
+                                            Convert.ToInt32(LBL12.Text),
+                                            Convert.ToInt32(LBL20.Text),
+                                            Convert.ToInt32(LBL21.Text),
+                                            Convert.ToInt32(LBL22.Text)
+                                            );
+            Resultado = new List<CLEstado>();
+            Resultado = CLAlgoritmosDeBusqueda.ProfundidadLimitada(Inicial,Convert.ToInt32(NUDLimite.Value));
+            if (Resultado.Count > 0)
+            {
+                MessageBox.Show("Solucion Encontrada en el nivel " + (Resultado.Count - 1).ToString());
+                              
+                TMRRelojAnchuraPrioritaria.Enabled = true;
             }
             else
-            {
-                timer2.Enabled = false;
-            }
-        }
-        public void MostrarTablero(string pos, int valor)
-        {
-            switch (pos)
-            {
-                case "00":
-                    LBL00.Text = valor.ToString();
-                    break;
-                case "01":
-                    LBL01.Text = valor.ToString();
-                    break;
-                case "02":
-                    LBL02.Text = valor.ToString();
-                    break;
-                case "10":
-                    LBL10.Text = valor.ToString();
-                    break;
-                case "11":
-                    LBL11.Text = valor.ToString();
-                    break;
-                case "12":
-                    LBL12.Text = valor.ToString();
-                    break;
-                case "20":
-                    LBL20.Text = valor.ToString();
-                    break;
-                case "21":
-                    LBL21.Text = valor.ToString();
-                    break;
-                case "22":
-                    LBL22.Text = valor.ToString();
-                    break;
-
-            }
-
+            { MessageBox.Show("Solucion No Encontrada"); }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            int num = Convert.ToInt32(cajaNumero.Text);
+            
             CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
                                             Convert.ToInt32(LBL01.Text),
                                             Convert.ToInt32(LBL02.Text),
@@ -606,82 +565,29 @@ namespace IA2026
                                             Convert.ToInt32(LBL21.Text),
                                             Convert.ToInt32(LBL22.Text)
                                             );
-            Resultado = CLAlgoritmosDeBusqueda.ProfundidadLimitada(Inicial, num);
-
+            Resultado = new List<CLEstado>();
+            Resultado = CLAlgoritmosDeBusqueda.ProfundidadLimitada(Inicial, Convert.ToInt32(numericUpDown1.Value));
             if (Resultado.Count > 0)
             {
-
-                tamañoResultado = Resultado.Count - 2;
-                tamañoResultado2 = Resultado.Count;
-
-
-                MessageBox.Show("Solucion Encontrada en el nivel en el  nivel " + (tamañoResultado + 1));
-                timer1.Enabled = true;
-
-
-
-
-
+                MessageBox.Show("Solucion Encontrada en el nivel " + (Resultado.Count - 1).ToString());
+                
+                TMRRelojAnchuraPrioritaria.Enabled = true;
             }
             else
+            { MessageBox.Show("Solucion No Encontrada"); }
+        }
+
+        private void numericUpDown1_ValueChanged(object sender, EventArgs e)
+        {
+            
+            try
             {
-                MessageBox.Show("Solucion No Encontrada");
-
+                NUDLimite.Value = numericUpDown1.Value;
             }
-        }
-
-        private void domainUpDown1_SelectedItemChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void cajaNumero_SelectedItemChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button1_Click_1(object sender, EventArgs e)
-        {
-            // Búsqueda en profundidad iterativa
-            int limite = 0;
-            if (!int.TryParse(cajaNumero.Text, out limite) || limite < 1)
+            catch
             {
-                MessageBox.Show("Introduzca un límite válido (entero >= 1)");
-                return;
+               
             }
-
-            CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
-                                            Convert.ToInt32(LBL01.Text),
-                                            Convert.ToInt32(LBL02.Text),
-                                            Convert.ToInt32(LBL10.Text),
-                                            Convert.ToInt32(LBL11.Text),
-                                            Convert.ToInt32(LBL12.Text),
-                                            Convert.ToInt32(LBL20.Text),
-                                            Convert.ToInt32(LBL21.Text),
-                                            Convert.ToInt32(LBL22.Text)
-                                            );
-
-            // Iterar profundidades desde 1 hasta limite
-            for (int prof = 1; prof <= limite; prof++)
-            {
-                Resultado = CLAlgoritmosDeBusqueda.ProfundidadLimitada(Inicial, prof);
-
-                if (Resultado != null && Resultado.Count > 0)
-                {
-                    tamañoResultado = Resultado.Count - 2;
-                    tamañoResultado2 = Resultado.Count;
-                    MessageBox.Show("Solucion Encontrada en el nivel " + (tamañoResultado + 1) + " (prof=" + prof + ")");
-                    timer1.Enabled = true;
-                    return;
-                }
-            }
-
-            MessageBox.Show("Solucion No Encontrada hasta profundidad " + limite);
-        }
-
-        private void domainUpDown1_SelectedItemChanged_1(object sender, EventArgs e)
-        {
-
         }
     }
 }
