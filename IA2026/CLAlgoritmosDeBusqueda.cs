@@ -48,12 +48,14 @@ namespace IA2026
             List<CLEstado> Abiertos = new List<CLEstado>();
             List<CLEstado> Cerrados = new List<CLEstado>();
             List<CLEstado> Hijos = new List<CLEstado>();
-            CLEstado Actual = new CLEstado();
-            //Algoritmo
+            CLEstado Actual = null;
+            //Algoritmo (evitar acceso fuera de rango comprobando Count antes de usar índices)
             Abiertos.Add(Inicial);
-            Actual = Abiertos[Abiertos.Count-1];
-            while (!Actual.EsFinal() && Abiertos.Count > 0)
+            while (Abiertos.Count > 0)
             {
+                Actual = Abiertos[Abiertos.Count - 1];
+                if (Actual.EsFinal())
+                    break;
                 Cerrados.Add(Actual);
                 Abiertos.RemoveAt(Abiertos.Count - 1);
                 if (Actual.nivel <= Limite)
@@ -63,9 +65,8 @@ namespace IA2026
                     foreach (CLEstado a in Hijos)
                         Abiertos.Add(a);
                 }
-                Actual = Abiertos[Abiertos.Count - 1];
             }
-            if (Actual.EsFinal())
+            if (Actual != null && Actual.EsFinal())
             {
                 Solucion.Add(Actual);
                 while (Actual.padre != null)

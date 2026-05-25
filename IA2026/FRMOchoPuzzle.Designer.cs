@@ -239,7 +239,7 @@
             this.NUDLimite.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.NUDLimite.Location = new System.Drawing.Point(644, 325);
             this.NUDLimite.Name = "NUDLimite";
-            this.NUDLimite.Size = new System.Drawing.Size(67, 26);
+            this.NUDLimite.Size = new System.Drawing.Size(67, 30);
             this.NUDLimite.TabIndex = 14;
             this.NUDLimite.Value = new decimal(new int[] {
             15,
@@ -252,7 +252,7 @@
             this.BTNProfundidadLimitada.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTNProfundidadLimitada.Location = new System.Drawing.Point(420, 319);
             this.BTNProfundidadLimitada.Name = "BTNProfundidadLimitada";
-            this.BTNProfundidadLimitada.Size = new System.Drawing.Size(198, 37);
+            this.BTNProfundidadLimitada.Size = new System.Drawing.Size(218, 37);
             this.BTNProfundidadLimitada.TabIndex = 15;
             this.BTNProfundidadLimitada.Text = "Profundidad Limitada";
             this.BTNProfundidadLimitada.UseVisualStyleBackColor = true;
@@ -263,7 +263,7 @@
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.Location = new System.Drawing.Point(420, 365);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(198, 35);
+            this.button1.Size = new System.Drawing.Size(218, 35);
             this.button1.TabIndex = 16;
             this.button1.Text = "Profundidad Iterativa";
             this.button1.UseVisualStyleBackColor = true;
@@ -274,7 +274,7 @@
             this.numericUpDown1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numericUpDown1.Location = new System.Drawing.Point(644, 370);
             this.numericUpDown1.Name = "numericUpDown1";
-            this.numericUpDown1.Size = new System.Drawing.Size(67, 26);
+            this.numericUpDown1.Size = new System.Drawing.Size(67, 30);
             this.numericUpDown1.TabIndex = 17;
             this.numericUpDown1.Value = new decimal(new int[] {
             15,
