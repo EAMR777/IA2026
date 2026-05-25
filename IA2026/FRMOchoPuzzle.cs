@@ -554,6 +554,7 @@ namespace IA2026
 
         private void button1_Click(object sender, EventArgs e)
         {
+
             
             CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
                                             Convert.ToInt32(LBL01.Text),
@@ -565,16 +566,36 @@ namespace IA2026
                                             Convert.ToInt32(LBL21.Text),
                                             Convert.ToInt32(LBL22.Text)
                                             );
+
             Resultado = new List<CLEstado>();
-            Resultado = CLAlgoritmosDeBusqueda.ProfundidadLimitada(Inicial, Convert.ToInt32(numericUpDown1.Value));
-            if (Resultado.Count > 0)
+            int limiteMax = Convert.ToInt32(numericUpDown1.Value);
+            bool encontrado = false;
+            for (int profundidad = 0; profundidad <= limiteMax; profundidad++)
             {
-                MessageBox.Show("Solucion Encontrada en el nivel " + (Resultado.Count - 1).ToString());
-                
-                TMRRelojAnchuraPrioritaria.Enabled = true;
+                List<CLEstado> intento = CLAlgoritmosDeBusqueda.ProfundidadLimitada(Inicial, profundidad);
+                if (intento.Count > 0)
+                {
+                    
+                    MessageBox.Show("Nivel " + profundidad.ToString() + ": Solución encontrada en el nivel " + (intento.Count - 1).ToString());
+                    Resultado = intento;
+                    encontrado = true;
+                    
+                    contadorAnchura = 0;
+                    bandera = false;
+                    TMRRelojAnchuraPrioritaria.Enabled = true;
+                    break;
+                }
+                else
+                {
+                    
+                    MessageBox.Show("Nivel " + profundidad.ToString() + ": No encontrada");
+                }
             }
-            else
-            { MessageBox.Show("Solucion No Encontrada"); }
+
+            if (!encontrado)
+            {
+                MessageBox.Show("No se encontró la solución.");
+            }
         }
 
         private void numericUpDown1_ValueChanged(object sender, EventArgs e)
