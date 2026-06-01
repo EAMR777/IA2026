@@ -602,5 +602,60 @@ namespace IA2026
         {
             
         }
+        private void button2_Click(object sender, EventArgs e)
+        {
+            CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
+                                            Convert.ToInt32(LBL01.Text),
+                                            Convert.ToInt32(LBL02.Text),
+                                            Convert.ToInt32(LBL10.Text),
+                                            Convert.ToInt32(LBL11.Text),
+                                            Convert.ToInt32(LBL12.Text),
+                                            Convert.ToInt32(LBL20.Text),
+                                            Convert.ToInt32(LBL21.Text),
+                                            Convert.ToInt32(LBL22.Text)
+                                            );
+
+            
+            int h1 = CLAlgoritmosDeBusqueda.CalcularH1(Inicial);
+            MessageBox.Show(" piezas mal colocadas = " + h1.ToString());
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+
+            CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
+                                            Convert.ToInt32(LBL01.Text),
+                                            Convert.ToInt32(LBL02.Text),
+                                            Convert.ToInt32(LBL10.Text),
+                                            Convert.ToInt32(LBL11.Text),
+                                            Convert.ToInt32(LBL12.Text),
+                                            Convert.ToInt32(LBL20.Text),
+                                            Convert.ToInt32(LBL21.Text),
+                                            Convert.ToInt32(LBL22.Text)
+                                            );
+
+            int h2 = CLAlgoritmosDeBusqueda.CalcularH2(Inicial);
+            MessageBox.Show("Movimientos para llegar al lugar corecto  = " + h2.ToString());
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+
+            CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
+                                            Convert.ToInt32(LBL01.Text),
+                                            Convert.ToInt32(LBL02.Text),
+                                            Convert.ToInt32(LBL10.Text),
+                                            Convert.ToInt32(LBL11.Text),
+                                            Convert.ToInt32(LBL12.Text),
+                                            Convert.ToInt32(LBL20.Text),
+                                            Convert.ToInt32(LBL21.Text),
+                                            Convert.ToInt32(LBL22.Text)
+                                            );
+
+            int h2 = CLAlgoritmosDeBusqueda.CalcularH2(Inicial);
+            int S = CLAlgoritmosDeBusqueda.CalcularS(Inicial);
+            int h3 = CLAlgoritmosDeBusqueda.CalcularH3(Inicial);
+            MessageBox.Show("Movimientos para llegar al lugar correcto: " + h2.ToString() + "\n "   + "La suma total es: " + h3.ToString());
+        }
     }
 }

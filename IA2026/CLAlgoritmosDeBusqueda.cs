@@ -10,13 +10,13 @@ namespace IA2026
     {
         public static List<CLEstado> AnchuraPrioritaria(CLEstado Inicial)
         { 
-            //Definición de variables
+            
             List<CLEstado> Solucion= new List<CLEstado>();
             List<CLEstado> Abiertos = new List<CLEstado>();
             List<CLEstado> Cerrados = new List<CLEstado>();
             List<CLEstado> Hijos = new List<CLEstado>();
             CLEstado Actual= new CLEstado();
-            //Algoritmo
+           
             Abiertos.Add(Inicial);
             Actual = Abiertos[0];
             while (!Actual.EsFinal()&&Abiertos.Count>0) 
@@ -43,13 +43,13 @@ namespace IA2026
 
         public static List<CLEstado> ProfundidadLimitada(CLEstado Inicial, int Limite)
         {
-            //Definición de variables
+            
             List<CLEstado> Solucion = new List<CLEstado>();
             List<CLEstado> Abiertos = new List<CLEstado>();
             List<CLEstado> Cerrados = new List<CLEstado>();
             List<CLEstado> Hijos = new List<CLEstado>();
             CLEstado Actual = null;
-            //Algoritmo (evitar acceso fuera de rango comprobando Count antes de usar índices)
+            
             Abiertos.Add(Inicial);
             while (Abiertos.Count > 0)
             {
@@ -95,7 +95,7 @@ namespace IA2026
 
                 if (encontrado) continue;
 
-                // comparar con cerrados
+                
                 foreach (var c in cerrados)
                 {
                     if (hijo.EsIgual(c))
@@ -113,6 +113,166 @@ namespace IA2026
             return HijosDepurado;
         }
 
+        
+        private static int HeuristicaMalColocadas(CLEstado estado)
+        {
+            int[,] t = estado.tablero;
+            int contador = 0;
+            int[,] objetivo = new int[3, 3] { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 0 } };
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    if (t[i, j] != 0 && t[i, j] != objetivo[i, j]) contador++;
+                }
+            }
+            return contador;
+        }
+
+      
+        public static int CalcularH1(CLEstado estado)
+        {
+            return HeuristicaMalColocadas(estado);
+        }
+
+        
+        public static int CalcularH2(CLEstado estado)
+        {
+            return estado.h2();
+        }
+
+        
+        public static int CalcularS(CLEstado estado)
+        {
+            int[,] t = estado.tablero;
+            int suma = 0;
+            for (int i = 1; i <= 8; i++)
+            {
+                
+                int ri = -1, ci = -1;
+                for (int r = 0; r < 3; r++)
+                    for (int c = 0; c < 3; c++)
+                        if (t[r, c] == i) { ri = r; ci = c; }
+
+                if (ri == 1 && ci == 1)
+                {
+                    suma += 1; 
+                }
+                else
+                {
+                    int sucesora = (i == 8) ? 0 : i + 1;
+                    
+                    int rs = -1, cs = -1;
+                    for (int r = 0; r < 3; r++)
+                        for (int c = 0; c < 3; c++)
+                            if (t[r, c] == sucesora) { rs = r; cs = c; }
+
+                    // posición final de la sucesora
+                    int objetivoRow, objetivoCol;
+                    if (sucesora == 0)
+                    {
+                        objetivoRow = 2; objetivoCol = 2;
+                    }
+                    else
+                    {
+                        objetivoRow = (sucesora - 1) / 3;
+                        objetivoCol = (sucesora - 1) % 3;
+                    }
+
+                    if (rs == objetivoRow && cs == objetivoCol)
+                        suma += 0;
+                    else
+                        suma += 2;
+                }
+            }
+            return suma;
+        }
+
+        
+        public static int CalcularH3(CLEstado estado)
+        {
+            return estado.h3();
+        }
+
+        
+        public static List<CLEstado> AEstrellaMalColocadas(CLEstado Inicial)
+        {
+            List<CLEstado> Solucion = new List<CLEstado>();
+            List<CLEstado> Abiertos = new List<CLEstado>();
+            List<CLEstado> Cerrados = new List<CLEstado>();
+            Abiertos.Add(Inicial);
+
+            while (Abiertos.Count > 0)
+            {
+                
+                CLEstado Actual = Abiertos[0];
+                int mejorF = Actual.nivel + HeuristicaMalColocadas(Actual);
+                for (int i = 1; i < Abiertos.Count; i++)
+                {
+                    int f = Abiertos[i].nivel + HeuristicaMalColocadas(Abiertos[i]);
+                    if (f < mejorF)
+                    {
+                        mejorF = f;
+                        Actual = Abiertos[i];
+                    }
+                }
+
+                if (Actual.EsFinal())
+                {
+                    Solucion.Add(Actual);
+                    while (Actual.padre != null)
+                    {
+                        Solucion.Add(Actual.padre);
+                        Actual = Actual.padre;
+                    }
+                    return Solucion;
+                }
+
+                Abiertos.Remove(Actual);
+                Cerrados.Add(Actual);
+
+                List<CLEstado> Hijos = Actual.GenerarHijos();
+                foreach (var hijo in Hijos)
+                {
+                    bool saltar = false;
+                    
+                    foreach (var c in Cerrados)
+                    {
+                        if (hijo.EsIgual(c))
+                        {
+                            int fHijo = hijo.nivel + HeuristicaMalColocadas(hijo);
+                            int fC = c.nivel + HeuristicaMalColocadas(c);
+                            if (fHijo >= fC) { saltar = true; break; }
+                        }
+                    }
+                    if (saltar) continue;
+
+                    bool enAbiertos = false;
+                    for (int i = 0; i < Abiertos.Count; i++)
+                    {
+                        if (hijo.EsIgual(Abiertos[i]))
+                        {
+                            enAbiertos = true;
+                            int fHijo = hijo.nivel + HeuristicaMalColocadas(hijo);
+                            int fA = Abiertos[i].nivel + HeuristicaMalColocadas(Abiertos[i]);
+                            if (fHijo < fA)
+                            {
+                          
+                                Abiertos[i] = hijo;
+                            }
+                            break;
+                        }
+                    }
+                    if (!enAbiertos)
+                    {
+                        Abiertos.Add(hijo);
+                    }
+                }
+            }
+
+            return Solucion;
+        }
+
         private static List<CLEstado> TratarRepetidosProfundidad(List<CLEstado> hijos, List<CLEstado> abiertos, List<CLEstado> cerrados)
         {
             List<CLEstado> HijosDepurado = new List<CLEstado>();
@@ -120,7 +280,7 @@ namespace IA2026
             foreach (CLEstado hijo in hijos)
             {
                 encontrado = false;
-                // comparar con abiertos
+            
                 foreach (var a in abiertos)
                 {
                     if (hijo.EsIgual(a))
@@ -131,7 +291,6 @@ namespace IA2026
 
                 if (encontrado) continue;
 
-                // comparar con cerrados
                 foreach (var c in cerrados)
                 {
                     if (hijo.EsIgual(c))
