@@ -41,6 +41,111 @@ namespace IA2026
             return Solucion;                            
         }
 
+        // A* general que permite escoger heurística: 1->h1, 2->h2, 3->h3
+        public static List<CLEstado> AEstrella(CLEstado Inicial, int modoHeuristica)
+        {
+            List<CLEstado> Solucion = new List<CLEstado>();
+            List<CLEstado> Abiertos = new List<CLEstado>();
+            List<CLEstado> Cerrados = new List<CLEstado>();
+            Abiertos.Add(Inicial);
+
+            while (Abiertos.Count > 0)
+            {
+                // seleccionar el nodo con menor f = g + h
+                CLEstado Actual = Abiertos[0];
+                int mejorF = Actual.nivel + CalcularHeuristica(Actual, modoHeuristica);
+                for (int i = 1; i < Abiertos.Count; i++)
+                {
+                    int f = Abiertos[i].nivel + CalcularHeuristica(Abiertos[i], modoHeuristica);
+                    if (f < mejorF)
+                    {
+                        mejorF = f;
+                        Actual = Abiertos[i];
+                    }
+                }
+
+                if (Actual.EsFinal())
+                {
+                    Solucion.Add(Actual);
+                    while (Actual.padre != null)
+                    {
+                        Solucion.Add(Actual.padre);
+                        Actual = Actual.padre;
+                    }
+                    return Solucion;
+                }
+
+                Abiertos.Remove(Actual);
+                Cerrados.Add(Actual);
+
+                List<CLEstado> Hijos = Actual.GenerarHijos();
+                // eliminar repetidos básicos respecto a abiertos/cerrados
+                Hijos = TratarRepetidos(Hijos, Abiertos, Cerrados);
+                foreach (var hijo in Hijos)
+                {
+                    // comprobar cerrados: si existe, comparar f
+                    int indiceCerrado = -1;
+                    for (int ci = 0; ci < Cerrados.Count; ci++)
+                    {
+                        if (hijo.EsIgual(Cerrados[ci]))
+                        {
+                            indiceCerrado = ci; break;
+                        }
+                    }
+
+                    int fHijo = hijo.nivel + CalcularHeuristica(hijo, modoHeuristica);
+                    if (indiceCerrado != -1)
+                    {
+                        int fC = Cerrados[indiceCerrado].nivel + CalcularHeuristica(Cerrados[indiceCerrado], modoHeuristica);
+                        if (fHijo < fC)
+                        {
+                            // Reabrir: eliminar de cerrados y permitir su inserción en abiertos con nuevo coste
+                            Cerrados.RemoveAt(indiceCerrado);
+                        }
+                        else
+                        {
+                            // coste no mejor -> ignorar
+                            continue;
+                        }
+                    }
+
+                    // comprobar abiertos
+                    bool enAbiertos = false;
+                    for (int i = 0; i < Abiertos.Count; i++)
+                    {
+                        if (hijo.EsIgual(Abiertos[i]))
+                        {
+                            enAbiertos = true;
+                            int fA = Abiertos[i].nivel + CalcularHeuristica(Abiertos[i], modoHeuristica);
+                            if (fHijo < fA)
+                            {
+                                // reemplazar con el nuevo coste (posible reordenación implícita)
+                                Abiertos[i] = hijo;
+                            }
+                            break;
+                        }
+                    }
+                    if (!enAbiertos)
+                    {
+                        Abiertos.Add(hijo);
+                    }
+                }
+            }
+
+            return Solucion;
+        }
+
+        private static int CalcularHeuristica(CLEstado estado, int modo)
+        {
+            switch (modo)
+            {
+                case 1: return CalcularH1(estado);
+                case 2: return CalcularH2(estado);
+                case 3: return CalcularH3(estado);
+                default: return CalcularH2(estado);
+            }
+        }
+
         public static List<CLEstado> ProfundidadLimitada(CLEstado Inicial, int Limite)
         {
             

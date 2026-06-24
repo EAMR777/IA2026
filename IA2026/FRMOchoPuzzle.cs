@@ -23,6 +23,33 @@ namespace IA2026
             InitializeComponent();
         }
 
+        private void button5_Click(object sender, EventArgs e)
+        {
+           
+            CLEstado Inicial = new CLEstado(Convert.ToInt32(LBL00.Text),
+                                            Convert.ToInt32(LBL01.Text),
+                                            Convert.ToInt32(LBL02.Text),
+                                            Convert.ToInt32(LBL10.Text),
+                                            Convert.ToInt32(LBL11.Text),
+                                            Convert.ToInt32(LBL12.Text),
+                                            Convert.ToInt32(LBL20.Text),
+                                            Convert.ToInt32(LBL21.Text),
+                                            Convert.ToInt32(LBL22.Text)
+                                            );
+
+            Resultado = new List<CLEstado>();
+            Resultado = CLAlgoritmosDeBusqueda.AEstrella(Inicial, 2);
+            if (Resultado.Count > 0)
+            {
+                
+                MessageBox.Show("Solucion encontrada. Profundidad: " + (Resultado.Count - 1).ToString());
+            }
+            else
+            {
+                MessageBox.Show("Solucion No Encontrada");
+            }
+        }
+
         private void LBL00_Click(object sender, EventArgs e)
         {
             if (LBL10.Text == "0")
@@ -657,5 +684,7 @@ namespace IA2026
             int h3 = CLAlgoritmosDeBusqueda.CalcularH3(Inicial);
             MessageBox.Show("Movimientos para llegar al lugar correcto: " + h2.ToString() + "\n "   + "La suma total es: " + h3.ToString());
         }
+
+
     }
 }

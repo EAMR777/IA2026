@@ -52,6 +52,7 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.button4 = new System.Windows.Forms.Button();
+            this.button5 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.NUDLimite)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
             this.SuspendLayout();
@@ -186,7 +187,7 @@
             // 
             this.BTNDesordenar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTNDesordenar.Location = new System.Drawing.Point(315, 10);
-            this.BTNDesordenar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BTNDesordenar.Margin = new System.Windows.Forms.Padding(2);
             this.BTNDesordenar.Name = "BTNDesordenar";
             this.BTNDesordenar.Size = new System.Drawing.Size(218, 41);
             this.BTNDesordenar.TabIndex = 9;
@@ -214,7 +215,7 @@
             // 
             this.BTNGenerarHijos.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTNGenerarHijos.Location = new System.Drawing.Point(315, 120);
-            this.BTNGenerarHijos.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BTNGenerarHijos.Margin = new System.Windows.Forms.Padding(2);
             this.BTNGenerarHijos.Name = "BTNGenerarHijos";
             this.BTNGenerarHijos.Size = new System.Drawing.Size(218, 41);
             this.BTNGenerarHijos.TabIndex = 11;
@@ -226,7 +227,7 @@
             // 
             this.BTNEsFinal.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTNEsFinal.Location = new System.Drawing.Point(315, 167);
-            this.BTNEsFinal.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BTNEsFinal.Margin = new System.Windows.Forms.Padding(2);
             this.BTNEsFinal.Name = "BTNEsFinal";
             this.BTNEsFinal.Size = new System.Drawing.Size(218, 41);
             this.BTNEsFinal.TabIndex = 12;
@@ -238,7 +239,7 @@
             // 
             this.BTNAnchuraPrioritaria.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTNAnchuraPrioritaria.Location = new System.Drawing.Point(315, 213);
-            this.BTNAnchuraPrioritaria.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BTNAnchuraPrioritaria.Margin = new System.Windows.Forms.Padding(2);
             this.BTNAnchuraPrioritaria.Name = "BTNAnchuraPrioritaria";
             this.BTNAnchuraPrioritaria.Size = new System.Drawing.Size(218, 41);
             this.BTNAnchuraPrioritaria.TabIndex = 13;
@@ -255,7 +256,7 @@
             // 
             this.NUDLimite.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.NUDLimite.Location = new System.Drawing.Point(483, 263);
-            this.NUDLimite.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.NUDLimite.Margin = new System.Windows.Forms.Padding(2);
             this.NUDLimite.Name = "NUDLimite";
             this.NUDLimite.Size = new System.Drawing.Size(50, 26);
             this.NUDLimite.TabIndex = 14;
@@ -269,7 +270,7 @@
             // 
             this.BTNProfundidadLimitada.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTNProfundidadLimitada.Location = new System.Drawing.Point(315, 259);
-            this.BTNProfundidadLimitada.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BTNProfundidadLimitada.Margin = new System.Windows.Forms.Padding(2);
             this.BTNProfundidadLimitada.Name = "BTNProfundidadLimitada";
             this.BTNProfundidadLimitada.Size = new System.Drawing.Size(164, 30);
             this.BTNProfundidadLimitada.TabIndex = 15;
@@ -281,7 +282,7 @@
             // 
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.Location = new System.Drawing.Point(315, 297);
-            this.button1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button1.Margin = new System.Windows.Forms.Padding(2);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(164, 28);
             this.button1.TabIndex = 16;
@@ -293,7 +294,7 @@
             // 
             this.numericUpDown1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numericUpDown1.Location = new System.Drawing.Point(483, 301);
-            this.numericUpDown1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.numericUpDown1.Margin = new System.Windows.Forms.Padding(2);
             this.numericUpDown1.Name = "numericUpDown1";
             this.numericUpDown1.Size = new System.Drawing.Size(50, 26);
             this.numericUpDown1.TabIndex = 17;
@@ -340,11 +341,24 @@
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
+            // button5
+            // 
+            this.button5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button5.Location = new System.Drawing.Point(314, 431);
+            this.button5.Margin = new System.Windows.Forms.Padding(2);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(219, 30);
+            this.button5.TabIndex = 21;
+            this.button5.Text = "A";
+            this.button5.UseVisualStyleBackColor = true;
+            this.button5.Click += new System.EventHandler(this.button5_Click);
+            // 
             // FRMOchoPuzzle
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(542, 434);
+            this.ClientSize = new System.Drawing.Size(542, 473);
+            this.Controls.Add(this.button5);
             this.Controls.Add(this.button4);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.button2);
@@ -367,7 +381,7 @@
             this.Controls.Add(this.LBL01);
             this.Controls.Add(this.LBL00);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FRMOchoPuzzle";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "8 Puzzle";
@@ -402,6 +416,7 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button button5;
     }
 }
 
